@@ -117,7 +117,7 @@ $$('.ecrans').forEach((z,n)=>{
 
 /* ---------- Parcours : deux frises, même échelle ---------- */
 $$('.frise').forEach((f,q)=>{
-  const an=$('.annees',f),D=2020,F=2028,d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/31557600000,pc=v=>(v-D)/(F-D)*100;
+  const an=$('.annees',f),D=2020,d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/31557600000,F=now+.45,pc=v=>(v-D)/(F-D)*100;
   for(let a=D;a<F;a++){an.insertAdjacentHTML('beforeend',`<span style="left:${pc(a)}%">${innerWidth<861?"’"+(a-2000):a}</span><i style="left:${pc(a)}%"></i>`)}
   if(now<F)an.insertAdjacentHTML('beforeend',`<i class="now" style="left:${pc(now)}%"></i><span class="auj" style="left:${pc(now)}%">Aujourd’hui</span>`);
   const L=$$('article',f).map((a,k)=>{const h=$('h4',a),corps=$('div',a),de=+a.dataset.de,fi=a.dataset.a==='now'?Math.min(now,F):+a.dataset.a;if(a.dataset.c)a.classList.add(a.dataset.c);
