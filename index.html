@@ -25,11 +25,20 @@
 @media(max-width:380px){.hero-main{padding:25px}.hero-title{font-size:61px}.hero-actions .btn{width:100%}.header-actions .motion-toggle{font-size:10px}.visual{height:200px}.contact-link{padding:18px 15px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 @media print{.header,.progress,.hero-actions,.expand,.visual,.feature-graphic,.footer,.contact-links,.portrait-caption,.availability,.secondary-project .btn{display:none!important}.shell{width:100%}.hero-grid,.intro-grid,.project-grid,.feature,.timeline-grid,.skills-layout,.life-grid,.contact{display:block}.hero-main,.portrait-card,.fact,.dark-section,.feature,.project,.timeline-card,.skill-card,.life-card,.contact{background:white!important;color:black!important;border:1px solid #ddd!important;border-radius:0!important;min-height:0!important;margin:10px 0;padding:16px;break-inside:avoid}.portrait-card{display:none}.section{padding:10px 0}.section-title,.hero-title{font-size:32px!important}.project h3,.feature h3,.dark-section em,.fact strong,.skill-card h3{color:black!important}.project p,.feature p,.dark-section p,.roleline{color:#333!important}.project .detail{display:block!important}.reveal{opacity:1!important;transform:none!important}.section-head{display:block}.hero-desc{margin:8px 0}}
+/* Ajustement optique de Montserrat Alternates : conserver les contreformes des lettres. */
+.hero-title{letter-spacing:-.025em;font-weight:800}.hero-title .first{letter-spacing:-.025em}
+.section-title,.contact h2{font-weight:800;letter-spacing:-.025em}
+.feature-copy h3,.project-copy h3,.fact strong,.timeline-card h3,.life-card h3{letter-spacing:-.025em;font-weight:800}
+.logo{letter-spacing:-.015em;font-weight:800}
+section[id]{scroll-margin-top:0}
+.js.motion-off *,.js.motion-off *::before,.js.motion-off *::after{animation:none!important}
+.visual::after{content:"Illustration de principe";position:absolute;left:15px;top:11px;font-size:9px;color:#d7dbd1;font-weight:600;pointer-events:none}
+@media(max-width:380px){.hero-title{font-size:clamp(48px,15vw,61px)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a><div class="progress" aria-hidden="true"></div>
-<header class="header"><nav class="shell nav" aria-label="Navigation principale"><a class="logo" href="#accueil"><mark>ED</mark> eliott devin.</a><div class="navlinks" id="navlinks"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div><div class="header-actions"><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button><a class="btn dark" href="mailto:eliott.devin@icloud.com">Échangeons <span class="arrow">↗</span></a><button type="button" class="menu" aria-label="Ouvrir le menu" aria-controls="navlinks" aria-expanded="false">☰</button></div></nav></header>
+<header class="header"><nav class="shell nav" aria-label="Navigation principale"><a class="logo" href="#accueil"><mark>ED</mark> eliott devin.</a><div class="navlinks" id="navlinks"><a href="#profil">Profil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></div><div class="header-actions"><button class="motion-toggle" type="button" aria-pressed="false">Pause animations</button><a class="btn dark" href="mailto:eliott.devin@icloud.com">Échangeons <span class="arrow">↗</span></a><button type="button" class="menu" aria-label="Ouvrir le menu" aria-controls="navlinks" aria-expanded="false">☰</button></div></nav></header>
 <main id="main">
 <section class="hero shell" id="accueil">
 <div class="hero-grid">
@@ -70,7 +79,7 @@
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('.motion-toggle'),menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
 let paused=reduce.matches;
-function applyMotion(){document.documentElement.classList.toggle('motion-off',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Activer motion':'Pause motion';if(paused)drawAll(0)}
+function applyMotion(){document.documentElement.classList.toggle('motion-off',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Activer animations':'Pause animations';if(paused)drawAll(0)}
 toggle.addEventListener('click',()=>{paused=!paused;applyMotion();if(!paused)startLoop()});
 reduce.addEventListener?.('change',()=>{paused=reduce.matches;applyMotion();if(!paused)startLoop()});
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');menu.textContent=open?'×':'☰'});
