@@ -60,7 +60,7 @@ requestAnimationFrame(function tour(t){const dt=Math.min(.032,(t-avant)/1000);av
 
 /* ---------- Téléphones : un éventail d'écrans qu'on fait glisser ---------- */
 $$('.ecrans').forEach((z,n)=>{
-  const T=$$('.tel',z),N=T.length,dep=1,p=new Ressort(calme?dep:dep+2.2,95,13),haut=new Ressort(calme?0:1,70,11),S=T.map(()=>new Ressort(1,260,12));p.but=dep;let g=null,bouge=0,vx=0,tx=0,mx=0,my=0,larg=1;
+  const T=$$('.tel',z),N=T.length,dep=Math.min(1,N-1),p=new Ressort(calme?dep:dep+2.2,95,13),haut=new Ressort(calme?0:1,70,11),S=T.map(()=>new Ressort(1,260,12));p.but=dep;let g=null,bouge=0,vx=0,tx=0,mx=0,my=0,larg=1;
   const ix=new Ressort(0,60,12),iy=new Ressort(0,60,12),mesure=()=>larg=T[0].offsetWidth;mesure();new ResizeObserver(mesure).observe(z);
   z.addEventListener('pointerdown',e=>{if(e.button)return;g={x:e.clientX,p:p.x,id:e.pointerId};bouge=0;vx=0;tx=e.clientX});
   z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();if(e.pointerType!=='touch'){mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5}
