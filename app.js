@@ -96,23 +96,22 @@ $$('.ecrans').forEach((z,n)=>{
   scene($('.alca'),(dt,t)=>{fx.but=ax;fy.but=ay;const x=fx.pas(dt),y=fy.pas(dt);A.forEach((e,i)=>e.style.transform=`translate(${x*(-30-i*22)}px,${y*(-22-i*14)+(calme?0:Math.sin(t*1.2+i*1.7)*13)}px) rotate(${(calme?0:Math.sin(t*.9+i*2)*6)}deg)`)});
 }
 
-/* ---------- RD-V : la forme de la valeur ---------- */
+/* ---------- RD-V : la forme de la valeur, six indicateurs ---------- */
 {
-  const s=$('#valeur'),A=[-90,150,30].map(d=>d*Math.PI/180),R=$$('.reglages input'),V=R.map(r=>new Ressort(calme?r.value/100:.1,130,8)),G=$('#grille'),K=$('#poignees'),F=$('#forme');
-  const pt=(k,r)=>[Math.cos(A[k])*r*200,Math.sin(A[k])*r*200+20];
-  [.34,.67,1].forEach(r=>svg('path',{d:'M'+[0,1,2].map(k=>pt(k,r).join(' ')).join('L')+'Z'},G));
-  ['Rareté','Longévité','Pression'].forEach((n,k)=>{const p=pt(k,1);svg('text',{x:p[0]+(k?0:0),y:p[1]+(k?42:-26),'text-anchor':'middle'},G).textContent=n});
-  const H=A.map((_,k)=>{const g=svg('g',{},K);svg('circle',{class:'z',r:34},g);svg('circle',{class:'b',r:13},g);
+  const s=$('#valeur'),R=$$('.reglages input'),n=R.length,A=R.map((_,k)=>(k/n*360-90)*Math.PI/180),V=R.map(r=>new Ressort(calme?r.value/100:.2,130,8)),G=$('#grille'),K=$('#poignees'),F=$('#forme');
+  const pt=(k,r)=>[Math.cos(A[k])*r*200,Math.sin(A[k])*r*200];
+  [.34,.67,1].forEach(r=>svg('path',{d:'M'+A.map((_,k)=>pt(k,r).join(' ')).join('L')+'Z'},G));A.forEach((_,k)=>svg('path',{d:'M0 0L'+pt(k,1)},G));
+  const noms=['Difficulté','Profil','Performance','Ancienneté','Densité','Pression'];noms.forEach((t,k)=>{const p=pt(k,1),e=svg('text',{x:p[0],y:p[1]+(p[1]<0?-26:42),'text-anchor':'middle'},G);e.textContent=t});
+  const H=A.map((_,k)=>{const g=svg('g',{},K);svg('circle',{class:'z',r:30},g);svg('circle',{class:'b',r:11},g);
     g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);e.preventDefault()});g.addEventListener('pointermove',e=>{if(!g.hasPointerCapture(e.pointerId))return;const m=s.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
-      const r=borne((q.x*Math.cos(A[k])+(q.y-20)*Math.sin(A[k]))/200,.1,1);R[k].value=r*100;V[k].but=r});return g});
+      const r=borne((q.x*Math.cos(A[k])+q.y*Math.sin(A[k]))/200,.2,1);R[k].value=r*100;V[k].but=r});return g});
   R.forEach((r,k)=>r.addEventListener('input',()=>V[k].but=r.value/100));
-  const sc=scene(s,(dt,t)=>{const r=V.map(v=>v.pas(dt)),P=r.map((v,k)=>pt(k,Math.max(.06,v)));H.forEach((g,k)=>g.setAttribute('transform',`translate(${P[k]})`));
-    const O=[0,20],M=[0,1,2].map(k=>{const a=P[k],b=P[(k+1)%3],w=calme?0:Math.sin(t*1.7+k*2)*.025,u=.42+w;return[(a[0]+b[0])/2*(1-u)+O[0]*u+0,(a[1]+b[1])/2*(1-u)+O[1]*u]});
-    const br=(p,f)=>[O[0]+(p[0]-O[0])*f,O[1]+(p[1]-O[1])*f];
-    /* sommets arrondis reliés par des flancs souples */
-    const n=k=>[-Math.sin(A[k]),Math.cos(A[k])],e=20,cote=(k,sg)=>{const q=P[k],m=n(k);return[q[0]+m[0]*e*sg,q[1]+m[1]*e*sg]};
-    let d='';const ordre=[0,2,1];ordre.forEach((k,i)=>{const a=cote(k,-1),b=cote(k,1),nx=ordre[(i+1)%3],c=cote(nx,-1);const mid=M[(k===0&&nx===2)?2:(k===2&&nx===1)?1:0],ctl=br(mid,.72);d+=(i?'':`M${a}`)+`A${e} ${e} 0 0 1 ${b}Q${ctl} ${c}`});F.setAttribute('d',d+'Z')});
-  sc.entree=()=>R.forEach((r,k)=>setTimeout(()=>V[k].but=r.value/100,k*130));
+  const sc=scene(s,(dt,t)=>{const r=V.map(v=>Math.max(.14,v.pas(dt))),P=r.map((v,k)=>pt(k,v)),e=17;H.forEach((g,k)=>g.setAttribute('transform',`translate(${P[k]})`));
+    /* sommets arrondis reliés par des creux souples, qui respirent un peu */
+    const cote=(k,sg)=>[P[k][0]-Math.sin(A[k])*e*sg,P[k][1]+Math.cos(A[k])*e*sg];let d='';
+    for(let k=0;k<n;k++){const x=(k+1)%n,m=A[k]+Math.PI/n,c=Math.min(r[k],r[x])*200*(.44+(calme?0:Math.sin(t*1.7+k*1.3)*.03));d+=(k?'':`M${cote(0,-1)}`)+`A${e} ${e} 0 0 1 ${cote(k,1)}Q${Math.cos(m)*c} ${Math.sin(m)*c} ${cote(x,-1)}`}
+    F.setAttribute('d',d+'Z')});
+  sc.entree=()=>R.forEach((r,k)=>setTimeout(()=>V[k].but=r.value/100,k*110));
 }
 
 /* ---------- Parcours : deux frises, même échelle ---------- */
