@@ -87,10 +87,13 @@ $$('.ecrans').forEach((z,n)=>{
   /* GOAT : des pistes qui se tracent depuis le sommet */
   const G=$('.goat .fond'),Pi=['M0-380C-60-300-150-270-120-180S-260-60-230 40-360 200-330 390','M0-380C40-290-40-220 20-130S-60 40 10 130-50 290 20 390','M0-380C70-320 170-280 140-190S290-80 240 30 370 190 330 390'].map((d,i)=>{svg('path',{d,fill:'none',stroke:'#3b83f3','stroke-width':16,'stroke-linecap':'round'},G);return svg('path',{d,fill:'none',stroke:'#fff','stroke-width':16,'stroke-linecap':'round',pathLength:100,'stroke-dasharray':'100 100'},G)});
   scene($('.goat'),(dt,t)=>Pi.forEach((p,i)=>{const c=calme?.6:(t*.16+i*.3)%1.5;p.setAttribute('stroke-dashoffset',c<1?100-100*c:-(c-1)*200)}));
-  /* Picti : le diaphragme du logo, qui s'ouvre et se ferme */
-  const D=$('.picti .fond');svg('circle',{r:330,fill:'#c9233b'},D);const l=[0,1,2,3,4].map(k=>svg('path',{fill:'none',stroke:'#fff','stroke-width':16,'stroke-linecap':'round'},D)),tr=svg('path',{fill:'#fff'},D);
-  scene($('.picti'),(dt,t)=>{const o=calme?.5:.5+.42*Math.sin(t*.7),r=70+o*120,w=(calme?0:t*.12)+o*.8,P=l.map((_,k)=>{const a=w+k*1.2566;return[Math.cos(a)*r,Math.sin(a)*r]});
-    l.forEach((e,k)=>{const a=w+k*1.2566+1.05,b=P[k],m=w+k*1.2566+.45;e.setAttribute('d',`M${b}Q${Math.cos(m)*250} ${Math.sin(m)*250} ${Math.cos(a)*326} ${Math.sin(a)*326}`)});tr.setAttribute('d','M'+P.join('L')+'Z')});
+  /* Picti : le logo de l'appli (cadre noir, photo rose, objectif blanc) ; le cadre se cale, l'objectif se ferme comme un déclencheur */
+  const D=$('.picti .fond'),pg=svg('g',{class:'logo'},D),carre=x=>svg('rect',{width:24,height:24,rx:5,...x},pg),
+    cad=carre({x:5,y:9,fill:'none',stroke:'#17161a','stroke-width':2.5}),pho=carre({x:11.5,y:5.5,fill:'#ff3b5c'}),obj=svg('circle',{cx:23.5,cy:17.5,r:4,fill:'#fff'},pg);
+  const ca=new Ressort(-40,60,7),ph=new Ressort(.3,90,9),ob=new Ressort(1,300,16);let vuP=0;
+  scene($('.picti'),(dt,t)=>{vuP+=dt;const c=vuP%3.6;ph.but=1;ca.but=-8+(calme?0:Math.sin(t*.9)*4);ob.but=calme||c<3.2||c>3.4?1:.15;
+    cad.setAttribute('transform',`rotate(${ca.pas(dt)} 17 21)`);const f=calme?0:Math.sin(t*1.3)*.4;pho.setAttribute('transform',`translate(0 ${f}) translate(23.5 17.5) scale(${Math.max(0,ph.pas(dt))}) translate(-23.5 -17.5)`);
+    obj.setAttribute('cy',17.5+f);obj.setAttribute('r',Math.max(0,4*ob.pas(dt)))});
   /* Alca : les plats en 3D de l'appli, en suspension */
   const A=$$('.alca .fond img');let ax=0,ay=0;const fx=new Ressort(0,50,11),fy=new Ressort(0,50,11);$('.alca').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;ax=e.clientX/innerWidth-.5;ay=e.clientY/innerHeight-.5});
   scene($('.alca'),(dt,t)=>{fx.but=ax;fy.but=ay;const x=fx.pas(dt),y=fy.pas(dt);A.forEach((e,i)=>e.style.transform=`translate(${x*(-30-i*22)}px,${y*(-22-i*14)+(calme?0:Math.sin(t*1.2+i*1.7)*13)}px) rotate(${(calme?0:Math.sin(t*.9+i*2)*6)}deg)`)});
