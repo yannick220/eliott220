@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eliott Devin — Portfolio ingénieur</title>
 <meta name="description" content="Eliott Devin, élève ingénieur généraliste à l’EIGSI. Parcours, projets et compétences. Recherche de stage à partir du 24 mai 2027.">
-<meta property="og:title" content="Eliott Devin, élève ingénieur"><meta property="og:description" content="Quatre projets à prendre en main, un parcours et une recherche de stage à partir du 24 mai 2027.">
+<meta property="og:title" content="Eliott Devin, élève ingénieur"><meta property="og:description" content="Six projets, un parcours et une recherche de stage à partir du 24 mai 2027.">
 <meta name="theme-color" content="#f6bf37">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23151714'/%3E%3Cpath d='M8 9h7M8 16h6M8 23h7M8 9v14M19 9v14c9 0 9-14 0-14' fill='none' stroke='%23f6bf37' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/montserrat-alternates-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,27 +24,20 @@
 </section>
 
 <section id="projets">
-  <header class="tete"><h2>Projets et applications</h2><p>Une dizaine d’applications conçues au sein de 6e Rêve, ainsi qu’un projet développé en stage. Quatre d’entre eux sont ici à prendre en main.</p></header>
+  <header class="tete"><h2>Projets et applications</h2><p>Une dizaine d’applications conçues au sein de 6e Rêve, ainsi qu’un projet développé en stage.</p></header>
 
-  <article class="scene loops" id="p-loops"><div class="in">
+  <article class="scene loops" id="p-loops"><div class="in"><svg class="fond" viewBox="-400 -400 800 800" aria-hidden="true"></svg>
     <div class="txt"><h3>Loops</h3><p class="type">Jeu social multijoueur, depuis 2026</p>
       <p>Transposition du jeu du Killer en application mobile : missions secrètes, chaînes de joueurs évolutives et éliminations gérées dynamiquement. Conception de l’expérience et développement du prototype.</p>
-      <ul class="tags"><li>Application mobile</li><li>Logique multijoueur</li><li>UX</li></ul>
-      <div class="bas"><a class="btn" href="https://yannick220.github.io/loop/" target="_blank" rel="noopener">Découvrir Loops</a>
-      <button class="vue" data-zoom aria-label="Agrandir l’écran d’accueil Loops"><img src="img/loops-accueil.webp" alt="Accueil de l’application Loops" loading="lazy" width="400" height="780"></button><button class="vue" data-zoom aria-label="Agrandir l’écran des missions Loops"><img src="img/loops-missions.webp" alt="Missions de l’application Loops" loading="lazy" width="400" height="780"></button></div></div>
-    <div class="meca"><div id="chaine"></div><p class="aide" id="chaine-aide" aria-live="polite">Chacun surveille sa cible. Touchez un joueur pour l’éliminer.</p></div>
+      <ul class="tags"><li>Application mobile</li><li>Logique multijoueur</li><li>UX</li></ul><div class="bas"><a class="btn" href="https://yannick220.github.io/loop/" target="_blank" rel="noopener">Découvrir Loops</a></div></div>
+    <div class="meca"><div class="ecrans" role="group" aria-label="Écrans de l’application, à faire glisser"><button class="tel" data-zoom aria-label="Loops, ma cible et ma mission"><img src="img/loops-cible.webp" alt="Loops, ma cible et ma mission" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Loops, le cercle des joueurs encore en jeu"><img src="img/loops-loop.webp" alt="Loops, le cercle des joueurs encore en jeu" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Loops, la liste de mes parties"><img src="img/loops-liste.webp" alt="Loops, la liste de mes parties" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Loops, mon profil et mes amis"><img src="img/loops-profil.webp" alt="Loops, mon profil et mes amis" width="720" height="1558" loading="lazy"></button></div><p class="aide">Glissez pour changer d’écran, touchez pour agrandir.</p></div>
   </div></article>
-
-  <article class="scene goat" id="p-goat"><div class="in">
+  <article class="scene goat" id="p-goat"><div class="in"><div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="txt"><h3>GOAT</h3><p class="type">Tracking et trading sportif, chez DS Design, mai et juin 2026</p>
-      <p>Participation au développement d’une application de suivi de performances et de trading de pistes de ski. Intégration et adaptation de mon modèle RD-V aux particularités des sports d’hiver.</p>
-      <ul class="tags"><li>Tracking</li><li>Modélisation</li><li>Développement</li></ul>
-      <div class="bas"><button class="vue" data-zoom aria-label="Agrandir l’écran d’accueil GOAT"><img src="img/goat-accueil.webp" alt="Écran d’accueil de GOAT" loading="lazy" width="361" height="780"></button><button class="vue large" data-zoom aria-label="Agrandir la maquette GOAT"><img src="img/goat-maquette.webp" alt="Maquette de conception des écrans Station et Profil de GOAT" loading="lazy" width="750" height="567"></button></div></div>
-    <div class="meca"><div class="piste"><canvas id="piste" role="img" aria-label="Simulation d’une descente à ski sur une piste modifiable"></canvas><div id="prises"></div></div>
-      <div class="chrono"><p><b id="c-t">0,0 s</b><span>cette descente</span></p><p><b id="c-r">–</b><span>votre record</span></p><p><b id="c-v">0 km/h</b><span>vitesse</span></p></div>
-      <p class="aide" id="piste-aide">Tirez les trois piquets pour modeler la piste et battre votre record. Simulation simplifiée.</p></div>
+      <p>Participation au développement d’une application de suivi de performances et de trading de pistes de ski, dont la valeur évolue avec les records. Intégration et adaptation de mon modèle RD-V aux particularités des sports d’hiver.</p>
+      <ul class="tags"><li>Tracking</li><li>Modélisation</li><li>Développement</li></ul></div>
+    <div class="meca"><div class="ecrans" role="group" aria-label="Écrans de l’application, à faire glisser"><button class="tel" data-zoom aria-label="GOAT, écran d’ouverture"><img src="img/goat-accueil.webp" alt="GOAT, écran d’ouverture" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="GOAT, la carte des pistes et les nouveaux records"><img src="img/goat-records.webp" alt="GOAT, la carte des pistes et les nouveaux records" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="GOAT, la valeur d’une piste en direct"><img src="img/goat-bourse.webp" alt="GOAT, la valeur d’une piste en direct" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="GOAT, le profil du skieur"><img src="img/goat-profil.webp" alt="GOAT, le profil du skieur" width="720" height="1558" loading="lazy"></button></div><p class="aide">Glissez pour changer d’écran, touchez pour agrandir.</p></div>
   </div></article>
-
   <article class="scene rdv" id="p-rdv"><div class="in">
     <div class="txt"><h3>RD-V</h3><p class="type">Modélisation mathématique, depuis 2025</p>
       <p>Conception d’une méthode de calcul de la valeur des records sportifs, intégrant la rareté, la longévité et la pression concurrentielle. Évolution du modèle pour l’appliquer à différents sports.</p>
@@ -53,41 +46,67 @@
       <div class="reglages"><label>Rareté de la performance<input type="range" min="10" max="100" value="82" data-k="0"></label><label>Longévité du record<input type="range" min="10" max="100" value="48" data-k="1"></label><label>Pression concurrentielle<input type="range" min="10" max="100" value="64" data-k="2"></label></div>
       <p class="aide">Plus la forme grandit, plus le record prend de la valeur. Illustration du principe, pas la formule.</p></div>
   </div></article>
-
-  <article class="scene picti" id="p-picti"><div class="in">
+  <article class="scene rdx" id="p-rdx"><div class="in"><svg class="fond" viewBox="-400 -400 800 800" aria-hidden="true"></svg>
+    <div class="txt"><h3>RD-X</h3><p class="type">Place de marché de records sportifs</p>
+      <p>Chaque record du monde d’athlétisme devient une pièce à collectionner. On fait rouler les pièces, on suit leur valeur, on fait une offre et on remplit son coffre. RD-X prolonge le modèle RD-V côté échange.</p>
+      <ul class="tags"><li>Place de marché</li><li>Data</li><li>3D</li></ul></div>
+    <div class="meca"><div class="ecrans" role="group" aria-label="Écrans de l’application, à faire glisser"><button class="tel" data-zoom aria-label="RD-X, le coffre et ses pièces"><img src="img/rdx-coffre.webp" alt="RD-X, le coffre et ses pièces" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="RD-X, la pièce du 100 m d’Usain Bolt"><img src="img/rdx-titre.webp" alt="RD-X, la pièce du 100 m d’Usain Bolt" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="RD-X, la course de l’année entre disciplines"><img src="img/rdx-registre.webp" alt="RD-X, la course de l’année entre disciplines" width="720" height="1558" loading="lazy"></button></div><p class="aide">Glissez pour changer d’écran, touchez pour agrandir.</p></div>
+  </div></article>
+  <article class="scene picti" id="p-picti"><div class="in"><svg class="fond" viewBox="-400 -400 800 800" aria-hidden="true"></svg>
     <div class="txt"><h3>Picti</h3><p class="type">Géocadrage et réalité augmentée, depuis 2023</p>
       <p>Application mobile reposant sur le géocadrage, un concept de réalité augmentée qui restitue une photographie dans son contexte géographique et angulaire d’origine.</p>
-      <ul class="tags"><li>Réalité augmentée</li><li>Géolocalisation</li><li>Prototypage</li></ul>
-      <div class="bas"><a class="btn" href="https://yannick220.github.io/picti-app/" target="_blank" rel="noopener">Découvrir Picti</a>
-      <button class="vue carre" data-zoom aria-label="Agrandir le logo Picti"><img src="img/picti-logo.webp" alt="Logo Picti" loading="lazy" width="552" height="780"></button><button class="vue large" data-zoom aria-label="Agrandir le schéma de conception Picti"><img src="img/picti-parcours.webp" alt="Schéma du parcours utilisateur Picti" loading="lazy" width="750" height="371"></button></div></div>
-    <div class="meca"><div id="geo"><div class="decor"></div><button id="photo" aria-label="Photo ancienne à replacer dans le paysage. Utilisez les flèches du clavier pour la déplacer."><span></span></button><i class="eclair"></i></div>
-      <p class="aide" id="geo-aide" aria-live="polite">Glissez la vieille photo jusqu’à l’endroit exact où elle a été prise.</p></div>
+      <ul class="tags"><li>Réalité augmentée</li><li>Géolocalisation</li><li>Prototypage</li></ul><div class="bas"><a class="btn" href="https://yannick220.github.io/picti-app/" target="_blank" rel="noopener">Découvrir Picti</a></div></div>
+    <div class="meca"><div class="ecrans" role="group" aria-label="Écrans de l’application, à faire glisser"><button class="tel" data-zoom aria-label="Picti, l’écran d’accueil"><img src="img/picti-accueil.webp" alt="Picti, l’écran d’accueil" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Picti, une photo ancrée dans le paysage"><img src="img/picti-camera.webp" alt="Picti, une photo ancrée dans le paysage" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Picti, les souvenirs autour de soi"><img src="img/picti-souvenirs.webp" alt="Picti, les souvenirs autour de soi" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Picti, le détail d’un souvenir"><img src="img/picti-detail.webp" alt="Picti, le détail d’un souvenir" width="720" height="1558" loading="lazy"></button></div><p class="aide">Glissez pour changer d’écran, touchez pour agrandir.</p></div>
+  </div></article>
+  <article class="scene alca" id="p-alca"><div class="in"><div class="fond" aria-hidden="true"><img src="img/alca-cloche.webp" alt="" loading="lazy"><img src="img/alca-bar.webp" alt="" loading="lazy"><img src="img/alca-pizza.webp" alt="" loading="lazy"><img src="img/alca-glace.webp" alt="" loading="lazy"></div>
+    <div class="txt"><h3>Alca</h3><p class="type">Missions d’extra en hôtellerie-restauration</p>
+      <p>Alca met en relation les élèves d’un lycée hôtelier et les professionnels qui cherchent un extra. Chaque mission arrive sous cloche : on glisse vers le bas si elle intéresse, vers le haut pour l’écarter.</p>
+      <ul class="tags"><li>Application web</li><li>Mise en relation</li><li>Motion design</li></ul></div>
+    <div class="meca"><div class="ecrans" role="group" aria-label="Écrans de l’application, à faire glisser"><button class="tel" data-zoom aria-label="Alca, une mission de service pour un mariage"><img src="img/alca-mariage.webp" alt="Alca, une mission de service pour un mariage" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Alca, une mission en cuisine"><img src="img/alca-cuisine.webp" alt="Alca, une mission en cuisine" width="720" height="1558" loading="lazy"></button><button class="tel" data-zoom aria-label="Alca, la fiche complète d’une mission"><img src="img/alca-fiche.webp" alt="Alca, la fiche complète d’une mission" width="720" height="1558" loading="lazy"></button></div><p class="aide">Glissez pour changer d’écran, touchez pour agrandir.</p></div>
   </div></article>
 </section>
 
 <section id="parcours">
-  <header class="tete"><h2>Parcours</h2><p>Formation, expériences professionnelles et engagement. Ouvrez une ligne pour en savoir plus.</p></header>
+  <div class="bloc formation"><header class="tete"><h2>Formation</h2></header>
   <div class="frise"><div class="annees" aria-hidden="true"></div>
-    <article data-de="2020.45" data-a="now" data-date="Depuis juin 2020"><h3>6e Rêve</h3><div><p class="sub">Co-fondateur et chef de projets, La Rochelle</p><p>Au sein de ce startup studio associatif, conception et développement d’une dizaine d’applications, de l’idée au prototypage fonctionnel, dont Loops, RD-V et Picti.</p><ul class="tags"><li>Gestion de projet</li><li>Innovation</li><li>Prototypage</li></ul></div></article>
-    <article data-de="2022.5" data-a="now" data-c="h" data-date="Depuis juillet 2022"><h3>Hôtellerie et restauration</h3><div><p class="sub">Expériences saisonnières</p><p>Des expériences au contact du public qui ont développé mon autonomie, ma capacité d’adaptation et mon sens du service.</p></div></article>
-    <article data-de="2023.42" data-a="2023.5" data-c="p" data-date="Juin 2023"><h3>Lycée Vieljeux</h3><div><p class="sub">Baccalauréat général, La Rochelle</p><p>Spécialités Mathématiques et Sciences de l’ingénieur.</p></div></article>
-    <article data-de="2023.67" data-a="now" data-date="Depuis 2023"><h3>École d’ingénieurs EIGSI</h3><div><p class="sub">Formation généraliste, La Rochelle</p><p>Formation scientifique et technologique pluridisciplinaire. À partir de février 2027, spécialisation en Data, Intelligence artificielle et Cybersécurité.</p><ul class="tags"><li>Canoë connecté</li><li>Robot autonome</li><li>Vélo à inertie</li></ul></div></article>
-    <article data-de="2026.33" data-a="2026.5" data-date="Mai et juin 2026"><h3>DS Design</h3><div><p class="sub">Développeur stagiaire, Orléans</p><p>Stage de troisième année consacré au développement de GOAT et à l’intégration d’un modèle de valorisation des performances sportives.</p><ul class="tags"><li>Développement</li><li>Modélisation</li></ul></div></article>
-    <article data-de="2026.5" data-a="now" data-date="Depuis juillet 2026"><h3>SNSM</h3><div><p class="sub">Nageur-sauveteur, Saint-Palais-sur-Mer</p><p>Surveillance, prévention et secours en environnement littoral. Une expérience exigeant vigilance, responsabilité, réactivité et coordination en équipe.</p><ul class="tags"><li>BNSSA</li><li>SSA Littorale</li><li>Travail d’équipe</li></ul></div></article>
-    <article data-de="2027.39" data-a="2027.7" data-c="v" data-date="Dès le 24 mai 2027"><h3>Votre entreprise ?</h3><div><p class="sub">Stage de quatrième année, 12 à 16 semaines</p><p>La place est libre à partir du 24 mai 2027.</p><a class="btn ink" href="#contact">Me contacter</a></div></article>
-  </div>
+    <article data-de="2023.67" data-a="now" data-c="o" data-date="Depuis 2023" data-org="EIGSI, La Rochelle"><h4>Diplôme d’ingénieur</h4><div><p>Formation généraliste, scientifique et technologique. 4e année, avec à partir de février 2027 une spécialisation en Data, Intelligence artificielle et Cybersécurité. Nombreux projets développés, dont :</p><ul class="tags"><li>Canoë connecté</li><li>Robot autonome</li><li>Vélo à inertie</li></ul></div></article>
+    <article data-de="2023.42" data-a="2023.5" data-c="p" data-date="Juin 2023" data-org="Lycée Vieljeux, La Rochelle"><h4>Baccalauréat général</h4><div><p>Spécialités Mathématiques et Sciences de l’ingénieur.</p></div></article>
+  </div></div>
+  <div class="bloc experiences"><header class="tete"><h2>Expériences professionnelles</h2></header>
+  <div class="frise"><div class="annees" aria-hidden="true"></div>
+    <h3>Expériences tech</h3>
+    <article data-de="2020.45" data-a="now" data-c="o" data-date="Depuis juin 2020" data-org="6e Rêve, La Rochelle"><h4>Co-fondateur et chef de projets</h4><div><p>Co-fondateur de ce startup studio associatif, j’ai conçu et développé une dizaine d’applications mobiles, de l’idée au prototypage fonctionnel, dont Loops, RD-V et Picti.</p><ul class="tags"><li>Gestion de projet</li><li>Innovation</li><li>Prototypage</li></ul></div></article>
+    <article data-de="2026.33" data-a="2026.5" data-date="Mai et juin 2026" data-org="DS Design, Orléans"><h4>Développeur stagiaire</h4><div><p>Stage de troisième année consacré au développement de GOAT, application de tracking et de trading de pistes de ski, et à l’intégration de mon modèle mathématique RD-V.</p><ul class="tags"><li>Développement</li><li>Modélisation</li></ul></div></article>
+    <h3>Autres expériences</h3>
+    <article data-de="2026.5" data-a="now" data-date="Depuis juillet 2026" data-org="SNSM, Saint-Palais-sur-Mer"><h4>Nageur-sauveteur</h4><div><p>Après avoir veillé à la sécurité des plages durant tout l’été, je reste engagé hors saison à travers des dispositifs prévisionnels de secours.</p><ul class="tags"><li>BNSSA</li><li>SSA Littorale</li><li>Travail d’équipe</li></ul></div></article>
+    <article data-de="2022.5" data-a="now" data-c="h" data-date="Depuis juillet 2022" data-org="Hôtellerie et restauration, La Rochelle et alentours"><h4>Travailleur polyvalent</h4><div><p>Chaque été et chaque week-end, en parallèle de mes études : Relais Thalasso Île de Ré, Résidences Odalys, Eat Salad, McDonald’s, Vincenzo Pizza…</p></div></article>
+    <h3>Et ensuite</h3>
+    <article data-de="2027.39" data-a="2027.7" data-c="v" data-date="Dès le 24 mai 2027" data-org="Stage de quatrième année"><h4>Votre entreprise ?</h4><div><p>La place est libre à partir du 24 mai 2027, pour 12 à 16 semaines.</p><a class="btn" href="#contact">Me contacter</a></div></article>
+  </div></div>
 </section>
 
 <section id="competences">
-  <header class="tete"><h2>Compétences et centres d’intérêt</h2></header>
+  <header class="tete"><h2>Compétences</h2></header>
   <div class="comp"><div class="listes" id="listes">
-    <div><h3>Programmation</h3><ul><li>Java</li><li>Python</li><li>C++</li><li>R</li><li>SQL</li><li>HTML / CSS</li></ul></div>
-    <div><h3>Outils et technologies</h3><ul><li>GitHub</li><li>Linux</li><li>Supabase</li><li>Arduino</li><li>Modélisation 3D</li><li>Microsoft Office</li></ul></div>
-    <div><h3>Compétences transversales</h3><ul><li>Analyse et synthèse</li><li>Gestion de projet</li><li>Autonomie</li><li>Esprit d’initiative</li><li>Travail en équipe</li></ul></div>
-    <div><h3>Langues</h3><ul><li data-m="Français">Français, langue maternelle</li><li data-m="Anglais B2">Anglais B2 (CEST)</li><li>Espagnol B1</li></ul></div>
-    <div><h3>Sport</h3><ul><li data-m="Football">Football (Régional 1)</li><li>Ski</li><li>Trail</li><li>Course à pied</li><li data-m="Eau libre">Natation en eau libre</li><li data-m="Chamois vermeil">Flèche et Chamois vermeil</li></ul></div>
-    <div><h3>Certifications et cinéma</h3><ul><li>BNSSA</li><li>SSA Littorale</li><li>CRR</li><li>Permis</li><li data-m="Tournages">Plus d’une dizaine de tournages depuis l’enfance</li></ul></div>
+    <div><h3>Programmation</h3><ul><li>Java</li><li>Python</li><li>C++</li><li>R</li><li>SQL</li></ul></div>
+    <div><h3>Web</h3><ul><li>HTML</li><li>CSS</li><li>Supabase</li><li>Vibe coding</li></ul></div>
+    <div><h3>Environnements et outils</h3><ul><li>Linux</li><li>GitHub</li><li>Arduino</li><li>Modélisation 3D</li><li data-m="Microsoft Office">Microsoft Office (Excel, Word…)</li></ul></div>
+    <div><h3>Compétences transversales</h3><ul><li data-m="Analyse et synthèse">Esprit d’analyse et de synthèse</li><li>Gestion de projet</li><li data-m="Autonomie">Autonomie et prise d’initiative</li><li>Travail en équipe</li></ul></div>
+    <div><h3>Langues</h3><ul><li data-m="Français">Français, langue maternelle</li><li data-m="Anglais B2">Anglais B2, professionnel</li><li data-m="Espagnol B1">Espagnol B1, opérationnel</li></ul></div>
+    <div><h3>Certifications et permis</h3><ul><li>BNSSA</li><li>SSA Littorale</li><li data-m="CRR">Radiotéléphonie (CRR)</li><li data-m="Permis B et moto">Permis B et moto</li><li>Permis bateau côtier</li></ul></div>
   </div><div id="bac" aria-hidden="true"></div></div>
+</section>
+
+<section id="interets">
+  <header class="tete"><h2>Centres d’intérêt</h2></header>
+  <div class="gouts">
+    <article class="foot"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse class="om" cx="100" cy="140" rx="30" ry="5"/><g class="bal"><g class="tr"><circle cx="0" cy="0" r="27" fill="#fff" stroke="#151714" stroke-width="5"/><path d="M0-12 11.400-3.700 7-9.700 0-12-11.400-3.700-7 9.700 7 9.700 11.400-3.700Z" fill="#151714"/><path d="M0-12V-26M11.400-3.700 25-8M7 9.700 15 21M-7 9.700-15 21M-11.400-3.700-25-8" stroke="#151714" stroke-width="5"/></g></g></svg><h3>Football</h3><p>Niveau Régional 1</p></article>
+    <article class="ski"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 40C60 50 90 95 200 118V150H0Z" fill="#fff"/><g class="sk"><path d="M-24 4H22q7 0 9-5" fill="none" stroke="#151714" stroke-width="5" stroke-linecap="round"/><path d="M-4-1 6-12-6-22 9-34" fill="none" stroke="#151714" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="-46" r="8" fill="#151714"/></g></svg><h3>Ski</h3><p>Flèche et Chamois de vermeil</p></article>
+    <article class="trail"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 150 52 62 82 104 126 30 200 150Z" fill="#151714"/><path class="ch" pathLength="1" d="M6 142C40 128 40 110 62 112S92 128 108 104 112 60 126 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="dr" d="M126 32V4l22 8-22 8" fill="#c9233b" stroke="#c9233b" stroke-width="4" stroke-linejoin="round"/></svg><h3>Running et trail</h3><p>Pratique intensive</p></article>
+    <article class="eau"><svg viewBox="0 0 200 150" aria-hidden="true"><g class="na"><circle cx="106" cy="72" r="13" fill="#151714"/><path class="br" d="M82 82Q92 40 128 62" fill="none" stroke="#151714" stroke-width="10" stroke-linecap="round"/><path d="M40 88 90 82" stroke="#151714" stroke-width="13" stroke-linecap="round"/></g><path class="v1" d="M-60 92q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V150H-60Z" fill="#fff"/><path class="v2" d="M-60 116q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V150H-60Z" fill="#151714"/></svg><h3>Natation et eau libre</h3><p>Pratique intensive</p></article>
+    <article class="nature"><svg viewBox="0 0 200 150" aria-hidden="true"><circle class="so" cx="104" cy="58" r="30" fill="#fff"/><path d="M0 150V120L46 74 82 112 130 60 200 132V150Z" fill="#151714"/><path d="M46 74 60 89 47 94 34 86ZM130 60 146 77 131 86 114 77Z" fill="#fff"/></svg><h3>Exploration nature</h3><p>La montagne, les grands espaces et les escapades, à pied comme à moto</p></article>
+    <article class="cine"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="42" y="64" width="116" height="78" rx="9" fill="#151714"/><g class="cl"><rect x="42" y="42" width="116" height="21" rx="5" fill="#151714"/><path d="M60 43h15l-10 19H50ZM92 43h15L97 62H82ZM124 43h15l-10 19h-15Z" fill="#fff"/></g><path d="M91 88v32l28-16Z" fill="#fff"/></svg><h3>Cinéma</h3><p>Acteur depuis mes 6 ans, une dizaine de tournages professionnels</p></article>
+  </div>
 </section>
 
 <section id="contact">
