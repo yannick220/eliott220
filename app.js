@@ -155,7 +155,7 @@ requestAnimationFrame(function tour(t){const dt=Math.min(.032,(t-avant)/1000);av
   const voile=(x,y,k)=>`<g class="bt" data-x="${x}"><path d="M${x-46*k} ${y}h${92*k}l${-16*k} ${20*k}h${-60*k}Z" fill="#5a3b26"/><path d="M${x-3} ${y-8}V${y-112*k}l${44*k} ${104*k}ZM${x-9} ${y-8}V${y-92*k}l${-32*k} ${84*k}Z" fill="#fff8e6"/></g>`;
   const dessin=vieux=>`<svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><rect width="800" height="600" fill="${vieux?'#d9e4e0':'#9bd3ea'}"/>${vieux?'':'<circle cx="650" cy="110" r="46" fill="#ffd257"/>'}
    <path d="M0 330h800v80H0Z" fill="${vieux?'#a9a68f':'#7fae72'}"/>${vieux?'<path d="M400 332v-44l22-22 22 22v44M452 332v-34l18-18 18 18v34" fill="#8d8570"/>':'<path d="M0 330v-34h60v-26h52v60M600 330v-44h64v-30h56v20h80v54" fill="#f7efe0"/><path d="M12 306h10v12H12Zm24 0h10v12H36Zm36-22h10v12H72Zm20 0h10v12H92Zm526 14h10v12h-10Zm24 0h10v12h-10Zm38-28h10v12h-10Zm50 18h10v12h-10Zm28 0h10v12h-10Z" fill="#6c98ad"/>'}
-   ${tour(250,190,104,200,'#e9dcc0')}${tour(505,232,78,160,'#e2d3b3')}
+   ${tour(250,190,104,200,vieux?'#b9a27a':'#e9dcc0')}${tour(505,232,78,160,vieux?'#ab946c':'#e2d3b3')}
    ${vague(384,vieux?'#7f9a9a':'#2f8fb8')}${vieux?voile(428,404,1.15):'<g class="bt"><path d="M392 398h84l-12 20h-62Z" fill="#fff"/><path d="M412 398v-18h34l12 18" fill="#c9233b"/></g>'}${vague(452,vieux?'#6b8787':'#2479a3')}${vieux?'':'<g class="bt"><path d="M96 470h120l-18 26H112Z" fill="#f6bf37"/><path d="M152 466V350l54 108Z" fill="#fff"/></g>'}${vague(520,vieux?'#587272':'#1b6289')}</svg>`;
   $('.decor').innerHTML=dessin(false);cadre.innerHTML=dessin(true);const sv=$('svg',cadre);
   const CX=.28,CY=.16,taille=.46;let gw=1,gh=1,mis=false;/* position juste, en fraction de la largeur */
