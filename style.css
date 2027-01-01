@@ -95,14 +95,3 @@ body{font-size:16px}
 #contact{padding-bottom:96px}#contact h2{font-size:15.4vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{#nav,.meca,#bac{display:none}.plus{grid-template-rows:1fr}.plus>div{visibility:visible}.scene{position:static}}
-
-/* Language selector — the same pill language as the main navigation. */
-.language-switch{position:fixed;z-index:51;top:18px;right:18px;display:flex;align-items:center;padding:5px;gap:2px;background:#fff;border-radius:40px;box-shadow:0 6px 24px #1517141f}
-.language-switch a{display:grid;place-items:center;min-height:36px;min-width:40px;padding:0 10px;font-size:13px;font-weight:800;line-height:1;text-decoration:none;border-radius:30px;transition:background .2s,color .2s}
-.language-switch a[aria-current="page"]{background:var(--ink);color:#fff}.language-switch a:not([aria-current]):hover{background:var(--jaune)}
-.language-switch a:focus-visible{outline-offset:1px}
-html[lang="en"] .gouts strong{font-size:clamp(30px,4.7vw,72px);white-space:normal;overflow-wrap:normal}
-@media(min-width:861px) and (max-width:1180px){#nav{left:calc((100% - 112px)/2)}#nav a{padding:9px 10px;font-size:13px}}
-@media(max-width:860px){.language-switch{top:max(12px,env(safe-area-inset-top));right:12px;padding:4px}.language-switch a{min-height:36px;min-width:42px}
-#profil h1{margin-top:76px}.disc{top:calc(48vw + 92px)}html[lang="en"] .gouts strong{font-size:8.3vw}}
-@media print{.language-switch{display:none}}
