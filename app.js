@@ -1,5 +1,6 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const english=document.documentElement.lang==='en';
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const borne=(v,a,b)=>Math.min(b,Math.max(a,v)),fr=(n,d=1)=>n.toFixed(d).replace('.',',');
 const NS='http://www.w3.org/2000/svg',svg=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
@@ -104,7 +105,7 @@ $$('.ecrans').forEach((z,n)=>{
   const s=$('#valeur'),R=$$('.reglages input'),n=R.length,A=R.map((_,k)=>(k/n*360-90)*Math.PI/180),V=R.map(r=>new Ressort(calme?r.value/100:.2,130,8)),G=$('#grille'),K=$('#poignees'),F=$('#forme');
   const pt=(k,r)=>[Math.cos(A[k])*r*200,Math.sin(A[k])*r*200];
   [.34,.67,1].forEach(r=>svg('path',{d:'M'+A.map((_,k)=>pt(k,r).join(' ')).join('L')+'Z'},G));A.forEach((_,k)=>svg('path',{d:'M0 0L'+pt(k,1)},G));
-  const noms=['Difficulté','Profil','Performance','Ancienneté','Densité','Pression'];noms.forEach((t,k)=>{const p=pt(k,1),e=svg('text',{x:p[0],y:p[1]+(p[1]<0?-26:42),'text-anchor':'middle'},G);e.textContent=t});
+  const noms=english?['Difficulty','Profile','Performance','Record age','Density','Pressure']:['Difficulté','Profil','Performance','Ancienneté','Densité','Pression'];noms.forEach((t,k)=>{const p=pt(k,1),e=svg('text',{x:p[0],y:p[1]+(p[1]<0?-26:42),'text-anchor':'middle'},G);e.textContent=t});
   const H=A.map((_,k)=>{const g=svg('g',{},K);svg('circle',{class:'z',r:30},g);svg('circle',{class:'b',r:11},g);
     g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);e.preventDefault()});g.addEventListener('pointermove',e=>{if(!g.hasPointerCapture(e.pointerId))return;const m=s.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);
       const r=borne((q.x*Math.cos(A[k])+q.y*Math.sin(A[k]))/200,.2,1);R[k].value=r*100;V[k].but=r});return g});
@@ -121,7 +122,7 @@ $$('.ecrans').forEach((z,n)=>{
 $$('.frise').forEach((f,q)=>{
   const an=$('.annees',f),D=2020,d=new Date(),now=d.getFullYear()+(d-new Date(d.getFullYear(),0,1))/31557600000,F=now+.45,pc=v=>(v-D)/(F-D)*100;
   for(let a=D;a<F;a++){an.insertAdjacentHTML('beforeend',`<span style="left:${pc(a)}%">${innerWidth<861?"’"+(a-2000):a}</span><i style="left:${pc(a)}%"></i>`)}
-  if(now<F)an.insertAdjacentHTML('beforeend',`<i class="now" style="left:${pc(now)}%"></i><span class="auj" style="left:${pc(now)}%">Aujourd’hui</span>`);
+  if(now<F)an.insertAdjacentHTML('beforeend',`<i class="now" style="left:${pc(now)}%"></i><span class="auj" style="left:${pc(now)}%">${english?"Today":"Aujourd’hui"}</span>`);
   const L=$$('article',f).map((a,k)=>{const h=$('h4',a),corps=$('div',a),de=+a.dataset.de,fi=a.dataset.a==='now'?Math.min(now,F):+a.dataset.a;if(a.dataset.c)a.classList.add(a.dataset.c);
     const b=document.createElement('button');b.className='ligne';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','f'+q+k);const petit=document.createElement('small');petit.innerHTML='<b></b><br>';petit.firstChild.textContent=a.dataset.org;petit.append(a.dataset.date);h.append(petit);
     const ba=document.createElement('span');ba.className='barre';const bb=document.createElement('b');bb.style.left=pc(de)+'%';bb.style.width=pc(fi)-pc(de)+'%';ba.append(bb);b.append(h,ba);
@@ -164,7 +165,7 @@ $$('.frise').forEach((f,q)=>{
 
 /* ---------- Contact ---------- */
 {
-  const n=Math.ceil((new Date(2027,4,24)-new Date())/864e5);if(n>1)$('#jours').textContent=`, dans ${n} jours`;
+  const n=Math.ceil((new Date(2027,4,24)-new Date())/864e5);if(n>1)$('#jours').textContent=english?` (in ${n} days)`:`, dans ${n} jours`;
   const h=$('#contact h2'),t=h.textContent;h.setAttribute('aria-label',t);h.textContent='';const L=[];
   t.split(' ').forEach((m,i)=>{if(i)h.append(' ');const w=document.createElement('span');w.className='m';w.setAttribute('aria-hidden','true');[...m].forEach(c=>{const e=document.createElement('span');e.textContent=c;w.append(e);L.push({e,y:new Ressort(0,220,11),s:0})});h.append(w)});
   let mx=-9999,my=0;const z=$('#contact');z.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});z.addEventListener('pointerleave',()=>mx=-9999);
@@ -184,3 +185,9 @@ $$('.frise').forEach((f,q)=>{
   const clore=()=>{if(m.hidden||ferme)return;if(calme)return fin();ferme=true;m.animate([{},{backgroundColor:'#15171400'}],{duration:260,fill:'none'});im.animate([{transform:'none'},{transform:vers()}],{duration:260,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=fin};
   m.addEventListener('click',clore);addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')clore();if(e.key==='Tab')e.preventDefault()});addEventListener('resize',()=>{if(!m.hidden)pose()});
 }
+
+// Keep the current section when changing language; the links remain ordinary URLs.
+$$('.language-switch a').forEach(a=>a.addEventListener('click',()=>{
+  const section=$('#nav a[aria-current="location"]')?.getAttribute('href')||location.hash;
+  if(section && section.startsWith('#')) a.href=a.href.split('#')[0]+section;
+}));
