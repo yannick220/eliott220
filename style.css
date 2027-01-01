@@ -101,8 +101,7 @@ body{font-size:16px}
 .language-switch a{display:grid;place-items:center;min-height:36px;min-width:40px;padding:0 10px;font-size:13px;font-weight:800;line-height:1;text-decoration:none;border-radius:30px;transition:background .2s,color .2s}
 .language-switch a[aria-current="page"]{background:var(--ink);color:#fff}.language-switch a:not([aria-current]):hover{background:var(--jaune)}
 .language-switch a:focus-visible{outline-offset:1px}
-html[lang="en"] .gouts strong{font-size:clamp(30px,4.7vw,72px);white-space:normal;overflow-wrap:normal}
 @media(min-width:861px) and (max-width:1180px){#nav{left:calc((100% - 112px)/2)}#nav a{padding:9px 10px;font-size:13px}}
 @media(max-width:860px){.language-switch{top:max(12px,env(safe-area-inset-top));right:12px;padding:4px}.language-switch a{min-height:36px;min-width:42px}
-#profil h1{margin-top:76px}.disc{top:calc(48vw + 92px)}html[lang="en"] .gouts strong{font-size:8.3vw}}
+#profil h1{margin-top:76px}.disc{top:calc(48vw + 92px)}html[lang="en"] #contact h2{font-size:14.2vw}}
 @media print{.language-switch{display:none}}
